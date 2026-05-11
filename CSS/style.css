@@ -1,0 +1,20 @@
+h1{
+    color: blue;
+}
+
+nav{
+    background-color: rgb(0, 0, 0);
+    color:aliceblue
+}
+nav a{
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    padding: 10px;
+}
+
+nav a:hover{
+    background-color: rgb(255, 255, 255);
+    color: black;
+}
+
+
