@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Morphism Form</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#5c3b1e,#a97142,#d2b48c);
+        }
+
+        .container{
+            width:350px;
+            padding:35px;
+            border-radius:20px;
+
+            background:rgba(255,255,255,0.15);
+            border:1px solid rgba(255,255,255,0.3);
+
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+
+            box-shadow:0 8px 32px rgba(0,0,0,0.3);
+            color:white;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            font-size:28px;
+        }
+
+        .input-box{
+            margin-bottom:20px;
+        }
+
+        .input-box label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+        }
+
+        .input-box input{
+            width:100%;
+            padding:12px;
+            border:none;
+            outline:none;
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.2);
+            color:white;
+            font-size:15px;
+        }
+
+        .input-box input::placeholder{
+            color:#f1f1f1;
+        }
+
+        .input-box input:focus{
+            border:1px solid white;
+            box-shadow:0 0 10px rgba(255,255,255,0.5);
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:12px;
+
+            background:rgba(255,255,255,0.25);
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:rgba(255,255,255,0.4);
+            transform:scale(1.03);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Glass Form</h2>
+
+        <form onsubmit="return validateForm()">
+
+            <div class="input-box">
+                <label>Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+            </div>
+
+            <div class="input-box">
+                <label>Email</label>
+                <input type="text" id="email" placeholder="Enter your email">
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        function validateForm(){
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            if(name == ""){
+                alert("Name cannot be empty");
+                return false;
+            }
+
+            if(!email.includes("@")){
+                alert("Enter valid email");
+                return false;
+            }
+
+            if(password.length < 6){
+                alert("Password must be at least 6 characters");
+                return false;
+            }
+
+            alert("Form Submitted Successfully ✨");
+            return true;
+        }
+
+    </script>
+
+</body>
+</html>
