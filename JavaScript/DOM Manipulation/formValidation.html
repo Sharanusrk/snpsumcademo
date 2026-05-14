@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glass Morphism Form</title>
+    <title>Form</title>
 
     <style>
 
@@ -99,7 +99,7 @@
 
     <div class="container">
 
-        <h2>Glass Form</h2>
+        <h2>Form</h2>
 
         <form onsubmit="return validateForm()">
 
@@ -132,6 +132,9 @@
             let email = document.getElementById("email").value;
             let password = document.getElementById("password").value;
 
+           let pattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$&!?]).{8,}$/;
+
+
             if(name == ""){
                 alert("Name cannot be empty");
                 return false;
@@ -146,7 +149,10 @@
                 alert("Password must be at least 6 characters");
                 return false;
             }
-
+            
+            if(!pattern.test(password)){
+                alert(atleat)
+            }
             alert("Form Submitted Successfully ✨");
             return true;
         }
